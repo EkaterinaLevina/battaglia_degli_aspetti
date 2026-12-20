@@ -889,6 +889,60 @@
       background: #f9efc9;
     }
 
+
+    /* Панель выбора соцсетей при клике на Condividi */
+    #rus-trainer-tilda-widget .cr-share-panel {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.38rem;
+      margin-top: 0.35rem;
+      padding: 0.45rem 0.65rem;
+      background: #ffffff;
+      border: 1.5px solid var(--cr-gold);
+      border-radius: 0.65rem;
+      box-shadow: 0 4px 12px rgba(38, 0, 140, 0.08);
+      width: 100%;
+      max-width: 28rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-share-panel.is-open {
+      display: flex;
+    }
+
+    #rus-trainer-tilda-widget .cr-share-btn {
+      appearance: none;
+      border: none;
+      border-radius: 0.45rem;
+      padding: 0.3rem 0.68rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+      line-height: 1.2;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    #rus-trainer-tilda-widget .cr-share-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    #rus-trainer-tilda-widget .cr-share-wa { background: #25D366; color: #0f3d20; }
+    #rus-trainer-tilda-widget .cr-share-tg { background: #229ED9; }
+    #rus-trainer-tilda-widget .cr-share-fb { background: #1877F2; }
+    #rus-trainer-tilda-widget .cr-share-copy {
+      background: var(--cr-indigo-soft);
+      color: var(--cr-indigo);
+      border: 1.5px solid var(--cr-indigo);
+    }
+
     @media (max-width: 760px) {
       #rus-trainer-tilda-widget {
         padding: 0.32rem 2.8% 0.9rem 2.8%;
@@ -1079,6 +1133,12 @@
           <button type="button" class="cr-btn cr-btn-gold" data-action="review-errors" style="display:none;">Ripassa gli errori</button>
           <button type="button" class="cr-btn" data-action="share-result">Condividi</button>
         </div>
+        <div class="cr-share-panel" data-role="share-panel" aria-label="Condividi il risultato">
+          <button type="button" class="cr-share-btn cr-share-wa" data-action="share-wa">WhatsApp</button>
+          <button type="button" class="cr-share-btn cr-share-tg" data-action="share-tg">Telegram</button>
+          <button type="button" class="cr-share-btn cr-share-fb" data-action="share-fb">Facebook</button>
+          <button type="button" class="cr-share-btn cr-share-copy" data-action="share-copy">Copia link</button>
+        </div>
 
         <div class="cr-rank-box" data-role="rank-box" style="display:none;">
           <div class="cr-rank-title">Classifica online</div>
@@ -1100,6 +1160,7 @@
 
 <script>
 (function() {
+  var SHARE_PAGE_URL = "https://corsirussocentrorusso.tilda.ws/aspetti_dei_verbi_russi#La_battaglia_degli_aspetti";
   var LEADERBOARD_URL = "https://script.google.com/macros/s/AKfycbx3G7rKJTfjFP08qhDfFwmqc9443mrr6u_5bsp15dWwsa52_1enS3NBxN7tQrSvzjgd/exec";
   var NAME_STORAGE_KEY = "cr_mishka_player_name";
 
@@ -1280,6 +1341,8 @@
     var playAgainBtnEl = root.querySelector('[data-action="play-again"]');
     var reviewErrorsBtnEl = root.querySelector('[data-action="review-errors"]');
     var shareBtnEl = root.querySelector('[data-action="share-result"]');
+    var sharePanelEl = root.querySelector('[data-role="share-panel"]');
+    var shareCopyBtnEl = root.querySelector('[data-action="share-copy"]');
     var rankBoxEl = root.querySelector('[data-role="rank-box"]');
     var rankStatusEl = root.querySelector('[data-role="rank-status"]');
     var rankListEl = root.querySelector('[data-role="rank-list"]');
@@ -1970,6 +2033,7 @@
       medalsRowEl.style.display = 'none';
       finalActionsEl.style.display = 'none';
       reviewErrorsBtnEl.style.display = 'none';
+      if (sharePanelEl) sharePanelEl.classList.remove('is-open');
     }
 
     function startReviewErrorsRound() {
@@ -2013,22 +2077,48 @@
       }, 100);
     }
 
-    function copyShareResult() {
+    function getShareMessage() {
       var asp = gameAspect === 'NSV' ? 'НСВ' : 'СВ';
-      var text = 'Ho fatto ' + score + ' punti (' + getRankTitle(score) + ') in "La battaglia degli aspetti" — ' + asp + ' (Casa Russa a Roma)! Riesci a battermi?';
+      return 'Ho fatto ' + score + ' punti (' + getRankTitle(score) + ') in "La battaglia degli aspetti" — ' + asp + ' (Casa Russa a Roma)! Riesci a battermi?';
+    }
+
+    function toggleSharePanel() {
+      if (!sharePanelEl) return;
+      sharePanelEl.classList.toggle('is-open');
+    }
+
+    function openSocialShare(network) {
+      var msg = getShareMessage();
+      var fullText = msg + '\n' + SHARE_PAGE_URL;
+      var url = '';
+      if (network === 'wa') {
+        url = 'https://wa.me/?text=' + encodeURIComponent(fullText);
+      } else if (network === 'tg') {
+        url = 'https://t.me/share/url?url=' + encodeURIComponent(SHARE_PAGE_URL) + '&text=' + encodeURIComponent(msg);
+      } else if (network === 'fb') {
+        url = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(SHARE_PAGE_URL);
+      }
+      if (url) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function copyShareLink() {
+      var fullText = getShareMessage() + '\n' + SHARE_PAGE_URL;
       function markCopied() {
-        shareBtnEl.textContent = 'Copiato!';
+        if (!shareCopyBtnEl) return;
+        shareCopyBtnEl.textContent = 'Copiato!';
         if (shareResetTimer) clearTimeout(shareResetTimer);
         shareResetTimer = setTimeout(function() {
-          shareBtnEl.textContent = 'Condividi';
+          shareCopyBtnEl.textContent = 'Copia link';
         }, 2000);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(markCopied).catch(function() {
-          prompt('Copia il tuo risultato:', text);
+        navigator.clipboard.writeText(fullText).then(markCopied).catch(function() {
+          prompt('Copia il testo e il link:', fullText);
         });
       } else {
-        prompt('Copia il tuo risultato:', text);
+        prompt('Copia il testo e il link:', fullText);
       }
     }
 
@@ -2273,7 +2363,15 @@
         } else if (act === 'review-errors') {
           startReviewErrorsRound();
         } else if (act === 'share-result') {
-          copyShareResult();
+          toggleSharePanel();
+        } else if (act === 'share-wa') {
+          openSocialShare('wa');
+        } else if (act === 'share-tg') {
+          openSocialShare('tg');
+        } else if (act === 'share-fb') {
+          openSocialShare('fb');
+        } else if (act === 'share-copy') {
+          copyShareLink();
         }
       });
     });
