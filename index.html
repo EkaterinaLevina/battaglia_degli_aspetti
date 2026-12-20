@@ -478,7 +478,7 @@
       text-shadow: 0 2px 6px rgba(255,255,255,0.95);
       pointer-events: none;
       z-index: 12;
-      animation: crFloatUp 0.75s ease-out forwards;
+      animation: crFloatUp 0.85s ease-out forwards;
       white-space: nowrap;
     }
 
@@ -489,11 +489,12 @@
 
     #rus-trainer-tilda-widget .cr-float-pop.is-err {
       color: var(--cr-crimson);
+      font-size: 0.96rem;
     }
 
     @keyframes crFloatUp {
       0% { opacity: 1; transform: translate(-50%, 0.4rem) scale(0.9); }
-      35% { opacity: 1; transform: translate(-50%, -0.5rem) scale(1.12); }
+      35% { opacity: 1; transform: translate(-50%, -0.5rem) scale(1.1); }
       100% { opacity: 0; transform: translate(-50%, -1.8rem) scale(1); }
     }
 
@@ -809,6 +810,85 @@
       color: var(--cr-crimson);
     }
 
+
+    /* 1. Золотое свечение полосы времени при серии 3+ */
+    #rus-trainer-tilda-widget .cr-timer-fill.is-combo {
+      background: linear-gradient(90deg, var(--cr-gold), #ffe066, var(--cr-gold));
+      box-shadow: 0 0 10px rgba(197, 155, 39, 0.85);
+      animation: crComboGlow 0.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes crComboGlow {
+      from { filter: brightness(1); box-shadow: 0 0 6px rgba(197, 155, 39, 0.65); }
+      to   { filter: brightness(1.18); box-shadow: 0 0 14px rgba(197, 155, 39, 1); }
+    }
+
+    /* 2. Звёзды, титул и медали на финальном экране */
+    #rus-trainer-tilda-widget .cr-final-stars {
+      font-size: 1.55rem;
+      letter-spacing: 0.18rem;
+      line-height: 1.1;
+      margin: 0.05rem 0 0.05rem;
+      color: var(--cr-gold);
+      text-shadow: 0 2px 6px rgba(197, 155, 39, 0.35);
+    }
+
+    #rus-trainer-tilda-widget .cr-final-rank-title {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cr-indigo);
+      background: var(--cr-indigo-soft);
+      border: 1.5px solid var(--cr-indigo);
+      border-radius: 999px;
+      padding: 0.14rem 0.68rem;
+      margin: 0.05rem 0;
+    }
+
+    #rus-trainer-tilda-widget .cr-medals-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.36rem;
+      margin: 0.1rem 0 0.15rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-medal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.18rem 0.58rem;
+      border-radius: 999px;
+      background: var(--cr-gold-soft);
+      border: 1.5px solid var(--cr-gold);
+      color: #7c5c00;
+      white-space: nowrap;
+    }
+
+    #rus-trainer-tilda-widget .cr-final-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.42rem;
+      margin-top: 0.1rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-btn-gold {
+      background: var(--cr-gold-soft);
+      color: #7c5c00;
+      border-color: var(--cr-gold);
+    }
+
+    #rus-trainer-tilda-widget .cr-btn-gold:hover {
+      background: #f9efc9;
+    }
+
     @media (max-width: 760px) {
       #rus-trainer-tilda-widget {
         padding: 0.32rem 2.8% 0.9rem 2.8%;
@@ -975,25 +1055,30 @@
       <div class="cr-overlay" data-role="overlay">
         <img class="cr-overlay-bear" data-role="overlay-bear" alt="" style="display:none;" />
 
-        <!-- Блок имени (только на стартовом экране) -->
         <div class="cr-name-wrap" data-role="name-wrap">
           <label class="cr-name-label" for="cr-player-name">Inserisci il tuo nome</label>
           <input type="text" id="cr-player-name" class="cr-name-input" data-role="player-name" placeholder="Es. Marco" maxlength="24" />
         </div>
 
         <h3 class="cr-overlay-title" data-role="overlay-title">Scegli l&rsquo;aspetto del verbo per la partita</h3>
+        <div class="cr-final-stars" data-role="final-stars" style="display:none;" aria-label="Stelle"></div>
+        <div class="cr-final-rank-title" data-role="final-rank-title" style="display:none;"></div>
+        <div class="cr-medals-row" data-role="medals-row" style="display:none;"></div>
         <div class="cr-perfect-badge" data-role="perfect-badge" style="display:none;"></div>
         <div class="cr-final-stats" data-role="final-stats" style="display:none;"></div>
         <p class="cr-overlay-sub" data-role="overlay-sub" style="display:none;"></p>
 
-        <!-- Кнопки выбора аспекта (только на стартовом экране) -->
         <div class="cr-overlay-actions" data-role="overlay-actions">
           <button type="button" class="cr-btn cr-btn-primary cr-aspect-btn is-selected" data-action="pick-aspect" data-aspect="NSV">Solo <span class="cr-ru">НСВ</span> (Imperfettivo)</button>
           <button type="button" class="cr-btn cr-btn-sv cr-aspect-btn" data-action="pick-aspect" data-aspect="SV">Solo <span class="cr-ru">СВ</span> (Perfettivo)</button>
         </div>
 
         <button type="button" class="cr-btn cr-btn-primary cr-btn-start-big" data-action="start-game">START</button>
-        <button type="button" class="cr-btn cr-btn-primary cr-btn-start-big" data-action="play-again" style="display:none;">↻ Gioca ancora</button>
+        <div class="cr-final-actions" data-role="final-actions" style="display:none;">
+          <button type="button" class="cr-btn cr-btn-primary cr-btn-start-big" data-action="play-again">↻ Gioca ancora</button>
+          <button type="button" class="cr-btn cr-btn-gold" data-action="review-errors" style="display:none;">Ripassa gli errori</button>
+          <button type="button" class="cr-btn" data-action="share-result">Condividi</button>
+        </div>
 
         <div class="cr-rank-box" data-role="rank-box" style="display:none;">
           <div class="cr-rank-title">Classifica online</div>
@@ -1187,8 +1272,14 @@
     var overlayActionsEl = root.querySelector('[data-role="overlay-actions"]');
     var nameWrapEl = root.querySelector('[data-role="name-wrap"]');
     var nameInputEl = root.querySelector('[data-role="player-name"]');
+    var finalStarsEl = root.querySelector('[data-role="final-stars"]');
+    var finalRankTitleEl = root.querySelector('[data-role="final-rank-title"]');
+    var medalsRowEl = root.querySelector('[data-role="medals-row"]');
+    var finalActionsEl = root.querySelector('[data-role="final-actions"]');
     var startGameBtnEl = root.querySelector('[data-action="start-game"]');
     var playAgainBtnEl = root.querySelector('[data-action="play-again"]');
+    var reviewErrorsBtnEl = root.querySelector('[data-action="review-errors"]');
+    var shareBtnEl = root.querySelector('[data-action="share-result"]');
     var rankBoxEl = root.querySelector('[data-role="rank-box"]');
     var rankStatusEl = root.querySelector('[data-role="rank-status"]');
     var rankListEl = root.querySelector('[data-role="rank-list"]');
@@ -1221,6 +1312,13 @@
     var spawnTimeout = null;
     var holeStates = [];
     var answersLog = [];
+    var recentWords = [];
+    var RECENT_LIMIT = 8;
+    var caughtGold = false;
+    var usedPause = false;
+    var isReviewMode = false;
+    var reviewVerbsPool = [];
+    var shareResetTimer = null;
 
     function setWidgetState(mode) {
       root.classList.remove('state-start', 'state-playing', 'state-between', 'state-final');
@@ -1320,12 +1418,18 @@
       holeEl.appendChild(pop);
       setTimeout(function() {
         if (pop.parentNode) pop.parentNode.removeChild(pop);
-      }, 780);
+      }, 860);
     }
 
     function updateHeader() {
-      var pct = (timeLeft / ROUNDS[roundIndex].duration) * 100;
+      var totalDur = isReviewMode ? 15 : ROUNDS[roundIndex].duration;
+      var pct = (timeLeft / totalDur) * 100;
       timerFillEl.style.width = Math.max(0, Math.min(100, pct)) + '%';
+      if (combo >= 3 && isRunning) {
+        timerFillEl.classList.add('is-combo');
+      } else {
+        timerFillEl.classList.remove('is-combo');
+      }
 
       if (aspectChosen && isRunning) {
         targetBannerEl.classList.remove('is-hidden');
@@ -1346,7 +1450,6 @@
         reviewBoxEl.style.display = 'none';
         return;
       }
-      /* Сортируем: сначала ошибки, чтобы студент сразу видел, что повторить */
       var sorted = answersLog.slice().sort(function(a, b) {
         return Number(a.correct) - Number(b.correct);
       });
@@ -1404,7 +1507,6 @@
         nameSpan.className = 'cr-rank-name';
         nameSpan.textContent = item.name;
 
-        /* Выносим аспект в отдельный не сжимаемый бейдж, чтобы он никогда не обрезался */
         var aspBadge = document.createElement('span');
         aspBadge.className = 'cr-rank-aspect cr-ru' + (item.aspect === 'SV' ? ' is-sv' : '');
         aspBadge.textContent = item.aspect === 'NSV' ? 'НСВ' : 'СВ';
@@ -1475,6 +1577,16 @@
       .catch(function() {
         rankStatusEl.textContent = 'Errore di connessione alla classifica.';
       });
+    }
+
+    function scheduleSpawn(delayMs) {
+      if (spawnTimeout) {
+        clearTimeout(spawnTimeout);
+        spawnTimeout = null;
+      }
+      if (!isRunning || isPaused) return;
+      if (ROUNDS[roundIndex].isIntro) return;
+      spawnTimeout = setTimeout(spawnBear, delayMs);
     }
 
     function buildBoard(roundCfg) {
@@ -1570,6 +1682,17 @@
         state.cooldown = false;
         state.cooldownTimer = null;
       }, 420);
+
+      /* 2. Если все слова пропали во время раунда — сразу запускаем следующее без долгого ожидания */
+      if (isRunning && !isPaused && !ROUNDS[roundIndex].isIntro) {
+        var activeLeft = 0;
+        for (var i = 0; i < holeStates.length; i++) {
+          if (holeStates[i].active) activeLeft += 1;
+        }
+        if (activeLeft === 0) {
+          scheduleSpawn(260);
+        }
+      }
     }
 
     function handleWhack(idx) {
@@ -1599,6 +1722,7 @@
           pts = 5;
           popKind = 'gold';
           popText = '+5 ★';
+          caughtGold = true;
           playTone('gold');
         } else if (combo >= 5) {
           pts = 3;
@@ -1622,7 +1746,9 @@
         roundErrors += 1;
         combo = 0;
         state.el.classList.add('is-hit', 'is-wrong');
-        showFloatPop(state.el, 'ERR', 'err');
+        /* 4. Короткий микро-фидбек: сразу показываем, какой аспект был у слова */
+        var actualLabel = v.aspect === 'NSV' ? 'НСВ' : 'СВ';
+        showFloatPop(state.el, '✕ ' + actualLabel, 'err');
         playTone('err');
       }
 
@@ -1631,11 +1757,22 @@
       if (state.hideTimer) clearTimeout(state.hideTimer);
       state.hideTimer = setTimeout(function() {
         hideHole(state);
-        if (ROUNDS[roundIndex].isIntro) {
-          var remaining = holeStates.some(function(h) { return h.active; });
-          if (!remaining && isRunning) finishRound();
+        if (ROUNDS[roundIndex].isIntro && isRunning) {
+          if (isCorrect) {
+            finishRound();
+          } else {
+            var remaining = holeStates.some(function(h) { return h.active; });
+            if (!remaining) finishRound();
+          }
         }
       }, 480);
+    }
+
+    function rememberRecentWord(word) {
+      recentWords.push(word);
+      if (recentWords.length > RECENT_LIMIT) {
+        recentWords.shift();
+      }
     }
 
     function pickRandomVerb(targetAspect, forceMode) {
@@ -1644,10 +1781,51 @@
       else if (forceMode === 'wrong') wantTarget = false;
       else wantTarget = (Math.random() < 0.56);
 
-      var pool = ALL_VERBS.filter(function(item) {
+      /* 1. Собираем уже активные слова и их пары, чтобы не было дублей на экране */
+      var activeWords = {};
+      var activePairs = {};
+      for (var i = 0; i < holeStates.length; i++) {
+        if (holeStates[i].active && holeStates[i].verbObj) {
+          activeWords[holeStates[i].verbObj.word] = true;
+          activePairs[holeStates[i].verbObj.pair.nsv] = true;
+        }
+      }
+
+      var sourceList = (isReviewMode && reviewVerbsPool.length > 0) ? reviewVerbsPool : ALL_VERBS;
+      var basePool = sourceList.filter(function(item) {
         return wantTarget ? (item.aspect === targetAspect) : (item.aspect !== targetAspect);
       });
-      return pool[Math.floor(Math.random() * pool.length)];
+      if (basePool.length === 0) {
+        basePool = ALL_VERBS.filter(function(item) {
+          return wantTarget ? (item.aspect === targetAspect) : (item.aspect !== targetAspect);
+        });
+      }
+
+      /* Сначала ищем слово, которого нет ни на экране (включая пару), ни в списке недавних */
+      var strictPool = basePool.filter(function(item) {
+        return !activeWords[item.word] && !activePairs[item.pair.nsv] && recentWords.indexOf(item.word) === -1;
+      });
+      if (strictPool.length > 0) {
+        return strictPool[Math.floor(Math.random() * strictPool.length)];
+      }
+
+      /* Фоллбэк 1: исключаем только активные слова и их пары */
+      var noActivePairPool = basePool.filter(function(item) {
+        return !activeWords[item.word] && !activePairs[item.pair.nsv];
+      });
+      if (noActivePairPool.length > 0) {
+        return noActivePairPool[Math.floor(Math.random() * noActivePairPool.length)];
+      }
+
+      /* Фоллбэк 2: исключаем только одинаковые инфинитивы на экране */
+      var noDupPool = basePool.filter(function(item) {
+        return !activeWords[item.word];
+      });
+      if (noDupPool.length > 0) {
+        return noDupPool[Math.floor(Math.random() * noDupPool.length)];
+      }
+
+      return basePool[Math.floor(Math.random() * basePool.length)];
     }
 
     function spawnIntroRound() {
@@ -1671,25 +1849,43 @@
         chosen.sign.textContent = items[i].word;
         chosen.el.classList.remove('is-hit', 'is-correct', 'is-wrong', 'is-gold');
         chosen.el.classList.add('is-up');
+        rememberRecentWord(items[i].word);
       }
     }
 
     function spawnBear() {
+      if (spawnTimeout) {
+        clearTimeout(spawnTimeout);
+        spawnTimeout = null;
+      }
       if (!isRunning || isPaused) return;
       var cfg = ROUNDS[roundIndex];
       if (cfg.isIntro) return;
 
       var activeCount = 0;
+      var activeCorrectCount = 0;
       var freeHoles = [];
       for (var i = 0; i < holeStates.length; i++) {
-        if (holeStates[i].active) activeCount += 1;
-        else if (!holeStates[i].cooldown) freeHoles.push(holeStates[i]);
+        if (holeStates[i].active) {
+          activeCount += 1;
+          if (holeStates[i].verbObj && holeStates[i].verbObj.aspect === gameAspect) {
+            activeCorrectCount += 1;
+          }
+        } else if (!holeStates[i].cooldown) {
+          freeHoles.push(holeStates[i]);
+        }
       }
 
       if (freeHoles.length > 0 && activeCount < cfg.maxActive) {
         var chosen = freeHoles[Math.floor(Math.random() * freeHoles.length)];
-        var makeGold = (!goldSpawnedInRound && Math.random() < 0.14);
-        var verbObj = pickRandomVerb(gameAspect, null);
+        /* 5. Справедливый золотой мишка: всегда правильного аспекта, шанс 20% за раунд */
+        var makeGold = (!goldSpawnedInRound && Math.random() < 0.20);
+        /* Pity timer: если на экране уже 1+ мишка и ни одного правильного — следующий гарантированно правильный */
+        var forceMode = null;
+        if (makeGold || (activeCount >= 1 && activeCorrectCount === 0)) {
+          forceMode = 'target';
+        }
+        var verbObj = pickRandomVerb(gameAspect, forceMode);
         if (makeGold) goldSpawnedInRound = true;
 
         chosen.verbObj = verbObj;
@@ -1700,6 +1896,7 @@
         chosen.el.classList.remove('is-hit', 'is-correct', 'is-wrong', 'is-gold');
         if (makeGold) chosen.el.classList.add('is-gold');
         chosen.el.classList.add('is-up');
+        rememberRecentWord(verbObj.word);
 
         var stayMs = cfg.minUp + Math.random() * (cfg.maxUp - cfg.minUp);
         chosen.hideTimer = setTimeout(function() {
@@ -1707,7 +1904,7 @@
         }, stayMs);
       }
 
-      spawnTimeout = setTimeout(spawnBear, cfg.spawnMs);
+      scheduleSpawn(cfg.spawnMs);
     }
 
     function stopTimers() {
@@ -1718,6 +1915,120 @@
       if (spawnTimeout) {
         clearTimeout(spawnTimeout);
         spawnTimeout = null;
+      }
+    }
+
+    function getRankTitle(pts) {
+      if (pts >= 100) return 'Maestro degli aspetti';
+      if (pts >= 60)  return 'Esperto degli aspetti';
+      if (pts >= 25)  return 'Cacciatore di verbi';
+      return 'Esploratore di verbi';
+    }
+
+    function renderFinalBadges() {
+      var totalAns = answersLog.length;
+      var correctAns = totalAns - errors;
+      var acc = totalAns > 0 ? (correctAns / totalAns) : 0;
+      var starsCount = 1;
+      if (errors === 0 || (acc >= 0.85 && score >= 40)) {
+        starsCount = 3;
+      } else if (acc >= 0.65 || score >= 20) {
+        starsCount = 2;
+      }
+      var starsStr = '';
+      for (var s = 0; s < 3; s++) {
+        starsStr += (s < starsCount ? '★' : '☆');
+      }
+      finalStarsEl.textContent = starsStr;
+      finalStarsEl.style.display = 'block';
+
+      finalRankTitleEl.textContent = getRankTitle(score);
+      finalRankTitleEl.style.display = 'inline-block';
+
+      medalsRowEl.innerHTML = '';
+      var medals = [];
+      if (errors === 0 && totalAns > 0) medals.push('🏅 Maestro degli aspetti');
+      if (caughtGold) medals.push('🐻 Orsetto d’oro');
+      if (!usedPause) medals.push('⚡ Senza pause');
+
+      if (medals.length > 0) {
+        medals.forEach(function(mText) {
+          var b = document.createElement('span');
+          b.className = 'cr-medal-badge';
+          b.textContent = mText;
+          medalsRowEl.appendChild(b);
+        });
+        medalsRowEl.style.display = 'flex';
+      } else {
+        medalsRowEl.style.display = 'none';
+      }
+    }
+
+    function hideFinalExtras() {
+      finalStarsEl.style.display = 'none';
+      finalRankTitleEl.style.display = 'none';
+      medalsRowEl.style.display = 'none';
+      finalActionsEl.style.display = 'none';
+      reviewErrorsBtnEl.style.display = 'none';
+    }
+
+    function startReviewErrorsRound() {
+      var seen = {};
+      reviewVerbsPool = [];
+      answersLog.forEach(function(item) {
+        if (!item.correct && !seen[item.word]) {
+          seen[item.word] = true;
+          var found = ALL_VERBS.filter(function(v) { return v.word === item.word; })[0];
+          if (found) reviewVerbsPool.push(found);
+        }
+      });
+      if (reviewVerbsPool.length === 0) return;
+
+      stopTimers();
+      isReviewMode = true;
+      isPaused = false;
+      isRunning = true;
+      roundIndex = 2; // 4 проруби на ПК и на телефоне
+      score = 0;
+      errors = 0;
+      roundErrors = 0;
+      combo = 0;
+      goldSpawnedInRound = true;
+      answersLog = [];
+      recentWords = [];
+      pauseBtnEl.textContent = 'Pausa';
+      setWidgetState('playing');
+      buildBoard({ holes: 4, holesMobile: 4, cols: 2 });
+      timeLeft = 15;
+      hideFinalExtras();
+      setOverlayVisible(false);
+      spawnBear();
+      tickInterval = setInterval(function() {
+        if (!isRunning || isPaused) return;
+        timeLeft -= 0.1;
+        updateHeader();
+        if (timeLeft <= 0) {
+          finishRound();
+        }
+      }, 100);
+    }
+
+    function copyShareResult() {
+      var asp = gameAspect === 'NSV' ? 'НСВ' : 'СВ';
+      var text = 'Ho fatto ' + score + ' punti (' + getRankTitle(score) + ') in "La battaglia degli aspetti" — ' + asp + ' (Casa Russa a Roma)! Riesci a battermi?';
+      function markCopied() {
+        shareBtnEl.textContent = 'Copiato!';
+        if (shareResetTimer) clearTimeout(shareResetTimer);
+        shareResetTimer = setTimeout(function() {
+          shareBtnEl.textContent = 'Condividi';
+        }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(function() {
+          prompt('Copia il tuo risultato:', text);
+        });
+      } else {
+        prompt('Copia il tuo risultato:', text);
       }
     }
 
@@ -1738,6 +2049,8 @@
         nameInputEl.value = playerName;
       }
 
+      hideFinalExtras();
+      isReviewMode = false;
       perfectBadgeEl.style.display = 'none';
       finalStatsEl.style.display = 'none';
       overlayTitleEl.textContent = 'Scegli l’aspetto del verbo per la partita';
@@ -1746,7 +2059,6 @@
       nameWrapEl.style.display = 'flex';
       overlayActionsEl.style.display = 'flex';
       startGameBtnEl.style.display = 'inline-block';
-      playAgainBtnEl.style.display = 'none';
       rankBoxEl.style.display = 'none';
       reviewBoxEl.style.display = 'none';
       startBtnEl.style.display = 'none';
@@ -1759,8 +2071,13 @@
       if (isRunning && !isPaused) {
         isPaused = true;
         pauseBtnEl.textContent = 'Riprendi';
+        if (spawnTimeout) {
+          clearTimeout(spawnTimeout);
+          spawnTimeout = null;
+        }
       }
       setOverlayBear(null);
+      hideFinalExtras();
       perfectBadgeEl.style.display = 'none';
       finalStatsEl.style.display = 'none';
       overlayTitleEl.textContent = 'Classifica generale';
@@ -1770,7 +2087,6 @@
       nameWrapEl.style.display = 'none';
       overlayActionsEl.style.display = 'none';
       startGameBtnEl.style.display = 'none';
-      playAgainBtnEl.style.display = 'none';
       reviewBoxEl.style.display = 'none';
       startBtnEl.style.display = 'none';
       closeRankBtnEl.style.display = 'inline-block';
@@ -1795,7 +2111,7 @@
         perfectBadgeEl.style.display = 'none';
       }
 
-      if (roundIndex >= ROUNDS.length - 1) {
+      if (isReviewMode || roundIndex >= ROUNDS.length - 1) {
         root.classList.remove('is-playing');
         setWidgetState('final');
         setOverlayBear(BEAR_OK_URL);
@@ -1810,17 +2126,27 @@
         finalStatsEl.style.display = 'inline-flex';
         overlaySubEl.style.display = 'none';
 
-        /* Чистый финал: без поля имени и кнопок аспекта, одна главная кнопка Gioca ancora */
+        if (!isReviewMode) {
+          renderFinalBadges();
+        } else {
+          finalStarsEl.style.display = 'none';
+          finalRankTitleEl.textContent = 'Ripasso completato';
+          finalRankTitleEl.style.display = 'inline-block';
+          medalsRowEl.style.display = 'none';
+        }
         nameWrapEl.style.display = 'none';
         overlayActionsEl.style.display = 'none';
         startGameBtnEl.style.display = 'none';
-        playAgainBtnEl.style.display = 'inline-block';
+        finalActionsEl.style.display = 'flex';
+        reviewErrorsBtnEl.style.display = (errors > 0 && !isReviewMode) ? 'inline-block' : 'none';
         startBtnEl.style.display = 'none';
         closeRankBtnEl.style.display = 'none';
 
         renderAnswersReview();
         setOverlayVisible(true);
-        submitScoreOnline(playerName, score, errors, gameAspect);
+        if (!isReviewMode) {
+          submitScoreOnline(playerName, score, errors, gameAspect);
+        }
       } else {
         setWidgetState('between');
         roundIndex += 1;
@@ -1835,8 +2161,7 @@
         reviewBoxEl.style.display = 'none';
         overlayActionsEl.style.display = 'none';
         startGameBtnEl.style.display = 'none';
-        playAgainBtnEl.style.display = 'none';
-        startBtnEl.textContent = 'Round ' + (roundIndex + 1) + ' →';
+          startBtnEl.textContent = 'Round ' + (roundIndex + 1) + ' →';
         startBtnEl.style.display = 'inline-block';
         closeRankBtnEl.style.display = 'none';
         setOverlayVisible(true);
@@ -1886,6 +2211,11 @@
       combo = 0;
       roundErrors = 0;
       answersLog = [];
+      recentWords = [];
+      caughtGold = false;
+      usedPause = false;
+      isReviewMode = false;
+      reviewVerbsPool = [];
       root.classList.add('is-playing');
       buildBoard(ROUNDS[0]);
       startRound();
@@ -1913,7 +2243,15 @@
           if (!isRunning) return;
           isPaused = !isPaused;
           pauseBtnEl.textContent = isPaused ? 'Riprendi' : 'Pausa';
-          if (!isPaused) spawnBear();
+          if (isPaused) {
+            usedPause = true;
+            if (spawnTimeout) {
+              clearTimeout(spawnTimeout);
+              spawnTimeout = null;
+            }
+          } else {
+            spawnBear();
+          }
         } else if (act === 'reset' || act === 'play-again') {
           roundIndex = 0;
           score = 0;
@@ -1921,6 +2259,7 @@
           combo = 0;
           roundErrors = 0;
           answersLog = [];
+          recentWords = [];
           timeLeft = ROUNDS[0].duration;
           buildBoard(ROUNDS[0]);
           showAspectPicker();
@@ -1931,6 +2270,10 @@
           startNewGame();
         } else if (act === 'start-round') {
           startRound();
+        } else if (act === 'review-errors') {
+          startReviewErrorsRound();
+        } else if (act === 'share-result') {
+          copyShareResult();
         }
       });
     });
