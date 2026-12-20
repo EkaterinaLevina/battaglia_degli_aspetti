@@ -225,7 +225,7 @@
     }
 
     #rus-trainer-tilda-widget .cr-btn-start-big {
-      padding: 0.42rem 1.8rem;
+      padding: 0.45rem 1.85rem;
       font-size: 0.92rem;
       letter-spacing: 0.04em;
       margin-top: 0.25rem;
@@ -547,8 +547,8 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 1.15rem 1rem 1.25rem;
-      gap: 0.46rem;
+      padding: 1.2rem 1rem 1.3rem;
+      gap: 0.5rem;
     }
 
     #rus-trainer-tilda-widget .cr-overlay.is-hidden {
@@ -570,9 +570,29 @@
 
     #rus-trainer-tilda-widget .cr-overlay-title {
       margin: 0;
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--cr-indigo);
+    }
+
+    #rus-trainer-tilda-widget .cr-final-stats {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--cr-text);
+      margin: 0.05rem 0 0.15rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-final-stats .cr-stat-pts {
+      color: var(--cr-indigo);
+    }
+
+    #rus-trainer-tilda-widget .cr-final-stats .cr-stat-err {
+      color: var(--cr-crimson);
     }
 
     #rus-trainer-tilda-widget .cr-overlay-sub {
@@ -640,10 +660,11 @@
       background: #ffffff;
       border: 1.5px solid var(--cr-gold);
       border-radius: 0.7rem;
-      padding: 0.5rem 0.7rem;
+      padding: 0.55rem 0.72rem;
       box-shadow: 0 4px 12px rgba(38, 0, 140, 0.06);
       text-align: left;
       flex: 0 0 auto;
+      margin-top: 0.15rem;
     }
 
     #rus-trainer-tilda-widget .cr-rank-title {
@@ -652,7 +673,7 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--cr-indigo);
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.3rem;
       text-align: center;
     }
 
@@ -669,8 +690,8 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.2rem;
-      max-height: 8.5rem;
+      gap: 0.22rem;
+      max-height: 9.5rem;
       overflow-y: auto;
     }
 
@@ -678,8 +699,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.2rem 0.48rem;
+      gap: 0.45rem;
+      padding: 0.22rem 0.5rem;
       border-radius: 0.4rem;
       background: var(--cr-bg);
       font-size: 0.76rem;
@@ -692,7 +713,7 @@
     }
 
     #rus-trainer-tilda-widget .cr-rank-pos {
-      flex: 0 0 2rem;
+      flex: 0 0 1.8rem;
       font-weight: 700;
       color: var(--cr-indigo);
     }
@@ -703,6 +724,22 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+    }
+
+    #rus-trainer-tilda-widget .cr-rank-aspect {
+      flex: 0 0 auto;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.08rem 0.35rem;
+      border-radius: 999px;
+      background: var(--cr-indigo-soft);
+      color: var(--cr-indigo);
+      white-space: nowrap;
+    }
+
+    #rus-trainer-tilda-widget .cr-rank-aspect.is-sv {
+      background: var(--cr-crimson-soft);
+      color: var(--cr-crimson);
     }
 
     #rus-trainer-tilda-widget .cr-rank-score {
@@ -721,7 +758,7 @@
       padding: 0.55rem 0.75rem;
       box-shadow: 0 4px 12px rgba(38, 0, 140, 0.05);
       text-align: left;
-      margin-top: 0.15rem;
+      margin-top: 0.1rem;
     }
 
     #rus-trainer-tilda-widget .cr-review-title {
@@ -741,7 +778,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.25rem;
-      max-height: 11rem;
+      max-height: 11.5rem;
       overflow-y: auto;
     }
 
@@ -842,15 +879,18 @@
         margin-bottom: 0.45rem;
       }
       #rus-trainer-tilda-widget .cr-overlay {
-        padding: 0.8rem 0.65rem 0.95rem;
-        gap: 0.35rem;
+        padding: 0.85rem 0.65rem 1rem;
+        gap: 0.38rem;
       }
       #rus-trainer-tilda-widget .cr-overlay-bear {
         width: 6.8rem;
         height: 6.8rem;
       }
       #rus-trainer-tilda-widget .cr-overlay-title {
-        font-size: 1rem;
+        font-size: 1.02rem;
+      }
+      #rus-trainer-tilda-widget .cr-final-stats {
+        font-size: 0.78rem;
       }
       #rus-trainer-tilda-widget .cr-overlay-sub {
         font-size: 0.76rem;
@@ -935,6 +975,7 @@
       <div class="cr-overlay" data-role="overlay">
         <img class="cr-overlay-bear" data-role="overlay-bear" alt="" style="display:none;" />
 
+        <!-- Блок имени (только на стартовом экране) -->
         <div class="cr-name-wrap" data-role="name-wrap">
           <label class="cr-name-label" for="cr-player-name">Inserisci il tuo nome</label>
           <input type="text" id="cr-player-name" class="cr-name-input" data-role="player-name" placeholder="Es. Marco" maxlength="24" />
@@ -942,14 +983,17 @@
 
         <h3 class="cr-overlay-title" data-role="overlay-title">Scegli l&rsquo;aspetto del verbo per la partita</h3>
         <div class="cr-perfect-badge" data-role="perfect-badge" style="display:none;"></div>
+        <div class="cr-final-stats" data-role="final-stats" style="display:none;"></div>
         <p class="cr-overlay-sub" data-role="overlay-sub" style="display:none;"></p>
 
+        <!-- Кнопки выбора аспекта (только на стартовом экране) -->
         <div class="cr-overlay-actions" data-role="overlay-actions">
           <button type="button" class="cr-btn cr-btn-primary cr-aspect-btn is-selected" data-action="pick-aspect" data-aspect="NSV">Solo <span class="cr-ru">НСВ</span> (Imperfettivo)</button>
           <button type="button" class="cr-btn cr-btn-sv cr-aspect-btn" data-action="pick-aspect" data-aspect="SV">Solo <span class="cr-ru">СВ</span> (Perfettivo)</button>
         </div>
 
         <button type="button" class="cr-btn cr-btn-primary cr-btn-start-big" data-action="start-game">START</button>
+        <button type="button" class="cr-btn cr-btn-primary cr-btn-start-big" data-action="play-again" style="display:none;">↻ Gioca ancora</button>
 
         <div class="cr-rank-box" data-role="rank-box" style="display:none;">
           <div class="cr-rank-title">Classifica online</div>
@@ -1066,11 +1110,6 @@
     });
   });
 
-  /*
-    Проруби по раундам:
-    - На ПК:      2 / 4 / 4 / 6 / 6 / 8 / 8
-    - На телефоне: 2 / 4 / 4 / 4 / 6 / 6 / 6
-  */
   var ROUNDS = [
     { holes: 2, holesMobile: 2, cols: 2, duration: 10, minUp: 9800, maxUp: 9800, spawnMs: 99999, maxActive: 2, isIntro: true },
     { holes: 4, holesMobile: 4, cols: 2, duration: 28, minUp: 4800, maxUp: 6200, spawnMs: 2800,  maxActive: 2 },
@@ -1143,11 +1182,13 @@
     var overlayBearEl = root.querySelector('[data-role="overlay-bear"]');
     var overlayTitleEl = root.querySelector('[data-role="overlay-title"]');
     var perfectBadgeEl = root.querySelector('[data-role="perfect-badge"]');
+    var finalStatsEl = root.querySelector('[data-role="final-stats"]');
     var overlaySubEl = root.querySelector('[data-role="overlay-sub"]');
     var overlayActionsEl = root.querySelector('[data-role="overlay-actions"]');
     var nameWrapEl = root.querySelector('[data-role="name-wrap"]');
     var nameInputEl = root.querySelector('[data-role="player-name"]');
     var startGameBtnEl = root.querySelector('[data-action="start-game"]');
+    var playAgainBtnEl = root.querySelector('[data-action="play-again"]');
     var rankBoxEl = root.querySelector('[data-role="rank-box"]');
     var rankStatusEl = root.querySelector('[data-role="rank-status"]');
     var rankListEl = root.querySelector('[data-role="rank-list"]');
@@ -1305,7 +1346,11 @@
         reviewBoxEl.style.display = 'none';
         return;
       }
-      answersLog.forEach(function(item) {
+      /* Сортируем: сначала ошибки, чтобы студент сразу видел, что повторить */
+      var sorted = answersLog.slice().sort(function(a, b) {
+        return Number(a.correct) - Number(b.correct);
+      });
+      sorted.forEach(function(item) {
         var li = document.createElement('li');
         li.className = 'cr-review-item' + (item.correct ? '' : ' is-wrong');
         var mark = document.createElement('span');
@@ -1357,12 +1402,12 @@
 
         var nameSpan = document.createElement('span');
         nameSpan.className = 'cr-rank-name';
-        nameSpan.textContent = item.name + ' (';
-        var aspSpan = document.createElement('span');
-        aspSpan.className = 'cr-ru';
-        aspSpan.textContent = item.aspect === 'NSV' ? 'НСВ' : 'СВ';
-        nameSpan.appendChild(aspSpan);
-        nameSpan.appendChild(document.createTextNode(')'));
+        nameSpan.textContent = item.name;
+
+        /* Выносим аспект в отдельный не сжимаемый бейдж, чтобы он никогда не обрезался */
+        var aspBadge = document.createElement('span');
+        aspBadge.className = 'cr-rank-aspect cr-ru' + (item.aspect === 'SV' ? ' is-sv' : '');
+        aspBadge.textContent = item.aspect === 'NSV' ? 'НСВ' : 'СВ';
 
         var scoreSpan = document.createElement('span');
         scoreSpan.className = 'cr-rank-score';
@@ -1370,6 +1415,7 @@
 
         li.appendChild(posSpan);
         li.appendChild(nameSpan);
+        li.appendChild(aspBadge);
         li.appendChild(scoreSpan);
         rankListEl.appendChild(li);
       });
@@ -1395,7 +1441,7 @@
       .then(function(r) { return r.json(); })
       .then(function(data) {
         if (data && data.ok) {
-          overlayTitleEl.textContent = 'Bravissimo, ' + name + '! ' + data.rank + '° posto nella classifica';
+          overlayTitleEl.textContent = 'Bravissimo, ' + name + '! ' + data.rank + '° posto in classifica';
           renderLeaderboard(data.list || [], {
             name: name,
             score: scoreVal,
@@ -1693,12 +1739,14 @@
       }
 
       perfectBadgeEl.style.display = 'none';
-      overlayTitleEl.textContent = 'Scegli l\u2019aspetto del verbo per la partita';
+      finalStatsEl.style.display = 'none';
+      overlayTitleEl.textContent = 'Scegli l’aspetto del verbo per la partita';
       overlayTitleEl.style.display = 'block';
       overlaySubEl.style.display = 'none';
       nameWrapEl.style.display = 'flex';
       overlayActionsEl.style.display = 'flex';
       startGameBtnEl.style.display = 'inline-block';
+      playAgainBtnEl.style.display = 'none';
       rankBoxEl.style.display = 'none';
       reviewBoxEl.style.display = 'none';
       startBtnEl.style.display = 'none';
@@ -1714,6 +1762,7 @@
       }
       setOverlayBear(null);
       perfectBadgeEl.style.display = 'none';
+      finalStatsEl.style.display = 'none';
       overlayTitleEl.textContent = 'Classifica generale';
       overlayTitleEl.style.display = 'block';
       overlaySubEl.textContent = 'I migliori 10 risultati di tutti gli studenti.';
@@ -1721,6 +1770,7 @@
       nameWrapEl.style.display = 'none';
       overlayActionsEl.style.display = 'none';
       startGameBtnEl.style.display = 'none';
+      playAgainBtnEl.style.display = 'none';
       reviewBoxEl.style.display = 'none';
       startBtnEl.style.display = 'none';
       closeRankBtnEl.style.display = 'inline-block';
@@ -1749,19 +1799,25 @@
         root.classList.remove('is-playing');
         setWidgetState('final');
         setOverlayBear(BEAR_OK_URL);
-        overlayTitleEl.textContent = 'Bravissimo, ' + playerName + '! Gioco completato';
+        overlayTitleEl.textContent = 'Bravissimo, ' + playerName + '!';
         overlayTitleEl.style.display = 'block';
-        overlaySubEl.innerHTML = 'Aspetto: ' + aspectLabelHtml(gameAspect) + ' &middot; Punti finali: ' + score + ' &middot; Errori: ' + errors + '.';
-        overlaySubEl.style.display = 'block';
-        nameWrapEl.style.display = 'flex';
-        if (nameInputEl && playerName && playerName !== 'Anonimo') {
-          nameInputEl.value = playerName;
-        }
-        overlayActionsEl.style.display = 'flex';
-        startGameBtnEl.style.display = 'inline-block';
+
+        var aspLabel = gameAspect === 'NSV' ? 'НСВ' : 'СВ';
+        finalStatsEl.innerHTML =
+          '<span class="cr-stat-pts">' + score + ' pt</span> &bull; ' +
+          '<span class="cr-stat-err">' + errors + ' err</span> &bull; ' +
+          '<span class="cr-ru">' + aspLabel + '</span>';
+        finalStatsEl.style.display = 'inline-flex';
+        overlaySubEl.style.display = 'none';
+
+        /* Чистый финал: без поля имени и кнопок аспекта, одна главная кнопка Gioca ancora */
+        nameWrapEl.style.display = 'none';
+        overlayActionsEl.style.display = 'none';
+        startGameBtnEl.style.display = 'none';
+        playAgainBtnEl.style.display = 'inline-block';
         startBtnEl.style.display = 'none';
         closeRankBtnEl.style.display = 'none';
-        updateAspectSelectionUI();
+
         renderAnswersReview();
         setOverlayVisible(true);
         submitScoreOnline(playerName, score, errors, gameAspect);
@@ -1772,12 +1828,14 @@
         buildBoard(ROUNDS[roundIndex]);
         setOverlayBear(null);
         overlayTitleEl.style.display = 'none';
+        finalStatsEl.style.display = 'none';
         overlaySubEl.style.display = 'none';
         nameWrapEl.style.display = 'none';
         rankBoxEl.style.display = 'none';
         reviewBoxEl.style.display = 'none';
         overlayActionsEl.style.display = 'none';
         startGameBtnEl.style.display = 'none';
+        playAgainBtnEl.style.display = 'none';
         startBtnEl.textContent = 'Round ' + (roundIndex + 1) + ' →';
         startBtnEl.style.display = 'inline-block';
         closeRankBtnEl.style.display = 'none';
@@ -1817,8 +1875,9 @@
       if (rawName) {
         playerName = rawName;
         savePlayerName(rawName);
-      } else if (!playerName) {
-        playerName = 'Anonimo';
+      } else {
+        var stored = loadSavedName();
+        playerName = stored || 'Anonimo';
       }
       aspectChosen = true;
       roundIndex = 0;
@@ -1855,7 +1914,7 @@
           isPaused = !isPaused;
           pauseBtnEl.textContent = isPaused ? 'Riprendi' : 'Pausa';
           if (!isPaused) spawnBear();
-        } else if (act === 'reset') {
+        } else if (act === 'reset' || act === 'play-again') {
           roundIndex = 0;
           score = 0;
           errors = 0;
