@@ -195,19 +195,6 @@
       color: var(--cr-indigo);
     }
 
-    #rus-trainer-tilda-widget .cr-badge-stat.cr-stat-combo {
-      background: var(--cr-gold);
-      border-color: var(--cr-gold);
-      color: #ffffff;
-      animation: crPulseCombo 0.65s ease-out;
-    }
-
-    @keyframes crPulseCombo {
-      0% { transform: scale(0.85); }
-      50% { transform: scale(1.1); }
-      100% { transform: scale(1); }
-    }
-
     #rus-trainer-tilda-widget .cr-controls {
       display: flex;
       flex-wrap: wrap;
@@ -310,6 +297,10 @@
       color: var(--cr-text);
     }
 
+    #rus-trainer-tilda-widget .cr-target-banner.is-hidden {
+      display: none;
+    }
+
     #rus-trainer-tilda-widget .cr-target-pill {
       display: inline-block;
       background: var(--cr-indigo);
@@ -333,13 +324,6 @@
       margin-bottom: 0.65rem;
     }
 
-    #rus-trainer-tilda-widget .cr-timer-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, var(--cr-indigo), var(--cr-gold));
-      transition: width 0.2s linear;
-    }
-
     #rus-trainer-tilda-widget .cr-board {
       position: relative;
       background: radial-gradient(ellipse at 50% 25%, #f7faff 0%, #ebf1fa 60%, #e1e9f6 100%);
@@ -349,6 +333,16 @@
       min-height: 21rem;
       overflow: hidden;
       box-shadow: inset 0 2px 10px rgba(38, 0, 140, 0.04);
+    }
+
+    /* Компактное поле, когда открыт стартовый или финальный экран */
+    #rus-trainer-tilda-widget .cr-board.is-overlay-open {
+      min-height: auto;
+      padding: 0;
+    }
+
+    #rus-trainer-tilda-widget .cr-board.is-overlay-open .cr-holes-grid {
+      display: none;
     }
 
     #rus-trainer-tilda-widget .cr-holes-grid {
@@ -366,7 +360,7 @@
     #rus-trainer-tilda-widget .cr-hole {
       position: relative;
       width: 100%;
-      max-width: 11.4rem;
+      max-width: 11.8rem;
       height: 6.4rem;
       display: flex;
       flex-direction: column;
@@ -381,14 +375,13 @@
       position: relative;
       width: 100%;
       height: 6.1rem;
-      overflow: hidden;
+      overflow: visible;
       display: flex;
       align-items: flex-end;
       justify-content: center;
       z-index: 3;
     }
 
-    /* Плавное погружение в воду: уменьшение и растворение в центре проруби, без ухода в землю перед ней */
     #rus-trainer-tilda-widget .cr-bear-btn {
       appearance: none;
       border: none;
@@ -396,7 +389,7 @@
       padding: 0;
       margin: 0;
       width: 100%;
-      max-width: 10.6rem;
+      max-width: 11.4rem;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -421,22 +414,22 @@
       pointer-events: none;
     }
 
+    /* Запрет переноса длинных слов на вторую строку */
     #rus-trainer-tilda-widget .cr-sign {
       background: #ffffff;
       border: 2.5px solid var(--cr-indigo);
       border-radius: 999px;
-      padding: 0.22rem 0.72rem;
-      min-width: 5.2rem;
-      max-width: 100%;
+      padding: 0.22rem 0.7rem;
+      min-width: 4.8rem;
       text-align: center;
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: #18181b;
       box-shadow: 0 4px 12px rgba(38, 0, 140, 0.16);
       line-height: 1.12;
       margin-bottom: -0.25rem;
       z-index: 5;
-      overflow-wrap: break-word;
+      white-space: nowrap;
       transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     }
 
@@ -543,21 +536,18 @@
       100% { opacity: 0; transform: translateX(-50%) scale(1.22); }
     }
 
+    /* Оверлей в потоке при открытии: без лишнего пустого места сверху и снизу */
     #rus-trainer-tilda-widget .cr-overlay {
-      position: absolute;
-      inset: 0;
+      position: relative;
       z-index: 20;
       background: rgba(247, 250, 255, 0.96);
-      backdrop-filter: blur(3px);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: safe center;
+      justify-content: center;
       text-align: center;
-      padding: 1rem 1rem 1.2rem;
-      gap: 0.45rem;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+      padding: 1.15rem 1rem 1.25rem;
+      gap: 0.42rem;
     }
 
     #rus-trainer-tilda-widget .cr-overlay.is-hidden {
@@ -565,20 +555,20 @@
     }
 
     #rus-trainer-tilda-widget .cr-overlay-bear {
-      width: 5.2rem;
-      height: 5.2rem;
+      width: 4.8rem;
+      height: 4.8rem;
       object-fit: contain;
       background: #ffffff;
       border: 2px solid var(--cr-gold);
       border-radius: 50%;
-      padding: 0.25rem;
+      padding: 0.22rem;
       box-shadow: 0 4px 12px rgba(38, 0, 140, 0.09);
       flex: 0 0 auto;
     }
 
     #rus-trainer-tilda-widget .cr-overlay-title {
       margin: 0;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 700;
       color: var(--cr-indigo);
     }
@@ -606,7 +596,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.2rem;
+      gap: 0.18rem;
       width: 100%;
       max-width: 18rem;
       margin: 0.05rem 0;
@@ -620,7 +610,7 @@
 
     #rus-trainer-tilda-widget .cr-name-input {
       width: 100%;
-      padding: 0.36rem 0.65rem;
+      padding: 0.34rem 0.65rem;
       border: 2px solid var(--cr-gold);
       border-radius: 0.5rem;
       font-size: 0.9rem;
@@ -638,7 +628,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.5rem;
+      gap: 0.48rem;
       margin-top: 0.1rem;
     }
 
@@ -648,7 +638,7 @@
       background: #ffffff;
       border: 1.5px solid var(--cr-gold);
       border-radius: 0.7rem;
-      padding: 0.55rem 0.75rem;
+      padding: 0.5rem 0.7rem;
       box-shadow: 0 4px 12px rgba(38, 0, 140, 0.06);
       text-align: left;
       flex: 0 0 auto;
@@ -660,7 +650,7 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--cr-indigo);
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.25rem;
       text-align: center;
     }
 
@@ -668,7 +658,7 @@
       font-size: 0.78rem;
       color: var(--cr-muted);
       text-align: center;
-      margin: 0.15rem 0;
+      margin: 0.12rem 0;
     }
 
     #rus-trainer-tilda-widget .cr-rank-list {
@@ -677,7 +667,7 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.22rem;
+      gap: 0.2rem;
       max-height: 8.5rem;
       overflow-y: auto;
     }
@@ -759,40 +749,86 @@
 
     @media (max-width: 760px) {
       #rus-trainer-tilda-widget {
-        padding: 0.45rem 3% 1.2rem 3%;
+        padding: 0.32rem 2.8% 0.9rem 2.8%;
       }
       #rus-trainer-tilda-widget .cr-toolbar {
         position: static;
+        padding: 0.34rem 0.55rem;
+        margin-bottom: 0.4rem;
+        gap: 0.32rem;
       }
       #rus-trainer-tilda-widget .cr-welcome {
         flex-direction: column;
         text-align: center;
-        padding: 0.65rem;
-        gap: 0.45rem;
+        padding: 0.45rem 0.55rem;
+        margin-bottom: 0.4rem;
+        gap: 0.3rem;
+      }
+      #rus-trainer-tilda-widget .cr-avatar-wrap {
+        width: 2.5rem;
+        height: 2.5rem;
+      }
+      #rus-trainer-tilda-widget .cr-welcome-text {
+        font-size: 0.72rem;
+        line-height: 1.28;
+      }
+      #rus-trainer-tilda-widget .cr-speech-bubble {
+        padding: 0.32rem 0.55rem;
       }
       #rus-trainer-tilda-widget .cr-meta-line {
         justify-content: center;
+        margin-bottom: 0.06rem;
       }
-      #rus-trainer-tilda-widget .cr-holes-grid[data-cols="4"] {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+      #rus-trainer-tilda-widget .cr-card {
+        padding: 0.55rem 0.6rem 0.65rem;
       }
-      #rus-trainer-tilda-widget .cr-hole {
-        height: 5.8rem;
+      #rus-trainer-tilda-widget .cr-card-header {
+        margin-bottom: 0.35rem;
+        padding-bottom: 0.3rem;
       }
-      #rus-trainer-tilda-widget .cr-hole-viewport {
-        height: 5.5rem;
+      #rus-trainer-tilda-widget .cr-timer-track {
+        margin-bottom: 0.45rem;
       }
-      #rus-trainer-tilda-widget .cr-sign {
-        font-size: 0.96rem;
-        padding: 0.16rem 0.48rem;
-      }
-      #rus-trainer-tilda-widget .cr-bear-img {
-        width: 3.2rem;
-        height: 3.2rem;
+      #rus-trainer-tilda-widget .cr-overlay {
+        padding: 0.75rem 0.65rem 0.85rem;
+        gap: 0.3rem;
       }
       #rus-trainer-tilda-widget .cr-overlay-bear {
-        width: 4.3rem;
-        height: 4.3rem;
+        width: 3.6rem;
+        height: 3.6rem;
+      }
+      #rus-trainer-tilda-widget .cr-overlay-title {
+        font-size: 1rem;
+      }
+      #rus-trainer-tilda-widget .cr-overlay-sub {
+        font-size: 0.74rem;
+        line-height: 1.28;
+      }
+      #rus-trainer-tilda-widget .cr-name-input {
+        padding: 0.28rem 0.5rem;
+        font-size: 0.82rem;
+      }
+      #rus-trainer-tilda-widget .cr-board {
+        min-height: 17rem;
+        padding: 0.6rem 0.45rem 0.75rem;
+      }
+      #rus-trainer-tilda-widget .cr-holes-grid[data-cols="4"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      #rus-trainer-tilda-widget .cr-hole {
+        height: 5.5rem;
+      }
+      #rus-trainer-tilda-widget .cr-hole-viewport {
+        height: 5.2rem;
+      }
+      #rus-trainer-tilda-widget .cr-sign {
+        font-size: 0.84rem;
+        padding: 0.14rem 0.44rem;
+        min-width: 3.8rem;
+      }
+      #rus-trainer-tilda-widget .cr-bear-img {
+        width: 3.1rem;
+        height: 3.1rem;
       }
     }
 
@@ -826,7 +862,6 @@
     <div class="cr-stats">
       <span class="cr-badge-stat" data-role="round">Round: 1 / 7</span>
       <span class="cr-badge-stat cr-stat-score" data-role="score">Punti: 0</span>
-      <span class="cr-badge-stat cr-stat-combo" data-role="combo" style="display:none;">Serie x0</span>
       <span class="cr-badge-stat cr-stat-err" data-role="errors">Errori: 0</span>
       <span class="cr-badge-stat" data-role="timer">0:28</span>
     </div>
@@ -845,8 +880,8 @@
         <span class="cr-ex-num">01</span>
         <h2 class="cr-ex-title">Борьба НСВ / СВ</h2>
       </div>
-      <div class="cr-target-banner" data-role="target-banner">
-        Scegli: <span class="cr-target-pill" data-role="target-pill"><span class="cr-ru">НСВ</span> (Imperfettivo)</span>
+      <div class="cr-target-banner is-hidden" data-role="target-banner">
+        Trova: <span class="cr-target-pill" data-role="target-pill"><span class="cr-ru">НСВ</span> (Imperfettivo)</span>
       </div>
     </div>
 
@@ -854,7 +889,7 @@
       <div class="cr-timer-fill" data-role="timer-fill"></div>
     </div>
 
-    <div class="cr-board" data-role="board">
+    <div class="cr-board is-overlay-open" data-role="board">
       <div class="cr-holes-grid" data-role="grid" data-cols="3"></div>
 
       <div class="cr-overlay" data-role="overlay">
@@ -1030,17 +1065,25 @@
       : '<span class="cr-ru">СВ</span> (Perfettivo)';
   }
 
+  function getHoleCountForDevice(roundCfg) {
+    if (window.innerWidth <= 760) {
+      return Math.min(roundCfg.holes, 8);
+    }
+    return roundCfg.holes;
+  }
+
   function initWidget(root) {
     if (root.dataset.crMishkaInit === '1') return;
     root.dataset.crMishkaInit = '1';
 
+    var boardEl = root.querySelector('[data-role="board"]');
     var gridEl = root.querySelector('[data-role="grid"]');
     var roundEl = root.querySelector('[data-role="round"]');
     var scoreEl = root.querySelector('[data-role="score"]');
-    var comboEl = root.querySelector('[data-role="combo"]');
     var errorsEl = root.querySelector('[data-role="errors"]');
     var timerEl = root.querySelector('[data-role="timer"]');
     var timerFillEl = root.querySelector('[data-role="timer-fill"]');
+    var targetBannerEl = root.querySelector('[data-role="target-banner"]');
     var targetPillEl = root.querySelector('[data-role="target-pill"]');
     var overlayEl = root.querySelector('[data-role="overlay"]');
     var overlayBearEl = root.querySelector('[data-role="overlay-bear"]');
@@ -1062,6 +1105,7 @@
 
     var playerName = 'Anonimo';
     var gameAspect = 'NSV';
+    var aspectChosen = false;
     var roundIndex = 0;
     var score = 0;
     var errors = 0;
@@ -1088,6 +1132,16 @@
       };
       overlayBearEl.src = srcUrl;
       overlayBearEl.style.display = 'block';
+    }
+
+    function setOverlayVisible(visible) {
+      if (visible) {
+        overlayEl.classList.remove('is-hidden');
+        boardEl.classList.add('is-overlay-open');
+      } else {
+        overlayEl.classList.add('is-hidden');
+        boardEl.classList.remove('is-overlay-open');
+      }
     }
 
     function playTone(type) {
@@ -1160,18 +1214,16 @@
       var pct = (timeLeft / ROUNDS[roundIndex].duration) * 100;
       timerFillEl.style.width = Math.max(0, Math.min(100, pct)) + '%';
 
-      if (combo >= 3) {
-        comboEl.style.display = 'inline-block';
-        comboEl.textContent = 'Serie x' + combo;
+      if (aspectChosen) {
+        targetBannerEl.classList.remove('is-hidden');
+        targetPillEl.innerHTML = aspectLabelHtml(gameAspect);
+        if (gameAspect === 'NSV') {
+          targetPillEl.classList.remove('is-sv');
+        } else {
+          targetPillEl.classList.add('is-sv');
+        }
       } else {
-        comboEl.style.display = 'none';
-      }
-
-      targetPillEl.innerHTML = aspectLabelHtml(gameAspect);
-      if (gameAspect === 'NSV') {
-        targetPillEl.classList.remove('is-sv');
-      } else {
-        targetPillEl.classList.add('is-sv');
+        targetBannerEl.classList.add('is-hidden');
       }
     }
 
@@ -1294,12 +1346,14 @@
     function buildBoard(roundCfg) {
       holeStates.forEach(function(h) {
         if (h.hideTimer) clearTimeout(h.hideTimer);
+        if (h.cooldownTimer) clearTimeout(h.cooldownTimer);
       });
       holeStates = [];
       gridEl.innerHTML = '';
       gridEl.setAttribute('data-cols', String(roundCfg.cols));
 
-      for (var i = 0; i < roundCfg.holes; i++) {
+      var holeCount = getHoleCountForDevice(roundCfg);
+      for (var i = 0; i < holeCount; i++) {
         (function(idx) {
           var hole = document.createElement('div');
           hole.className = 'cr-hole';
@@ -1345,9 +1399,11 @@
             sign: sign,
             active: false,
             hit: false,
+            cooldown: false,
             isGold: false,
             verbObj: null,
-            hideTimer: null
+            hideTimer: null,
+            cooldownTimer: null
           };
 
           btn.addEventListener('click', function(e) {
@@ -1365,11 +1421,21 @@
         clearTimeout(state.hideTimer);
         state.hideTimer = null;
       }
+      if (state.cooldownTimer) {
+        clearTimeout(state.cooldownTimer);
+        state.cooldownTimer = null;
+      }
       state.active = false;
       state.hit = false;
       state.isGold = false;
       state.verbObj = null;
+      state.cooldown = true;
       state.el.classList.remove('is-up', 'is-hit', 'is-correct', 'is-wrong', 'is-gold');
+
+      state.cooldownTimer = setTimeout(function() {
+        state.cooldown = false;
+        state.cooldownTimer = null;
+      }, 420);
     }
 
     function handleWhack(idx) {
@@ -1410,7 +1476,7 @@
         state.el.classList.add('is-hit', 'is-correct');
         showFloatPop(state.el, popText, popKind);
 
-        var bonusNote = state.isGold ? ' (Orsetto d\u2019oro +5!)' : (combo >= 3 ? ' (Serie x' + combo + '!)' : '');
+        var bonusNote = state.isGold ? ' (Orsetto d\u2019oro +5!)' : '';
         showFeedbackHtml(
           true,
           'Esatto!' + bonusNote + ' <span class="cr-ru">' + v.word + '</span> &mdash; coppia: <span class="cr-ru">' + pairStr + '</span>'
@@ -1451,7 +1517,7 @@
       var freeHoles = [];
       for (var i = 0; i < holeStates.length; i++) {
         if (holeStates[i].active) activeCount += 1;
-        else freeHoles.push(holeStates[i]);
+        else if (!holeStates[i].cooldown) freeHoles.push(holeStates[i]);
       }
 
       if (freeHoles.length > 0 && activeCount < cfg.maxActive) {
@@ -1493,6 +1559,7 @@
       stopTimers();
       isRunning = false;
       isPaused = false;
+      aspectChosen = false;
       combo = 0;
       roundErrors = 0;
       root.classList.remove('is-playing');
@@ -1507,8 +1574,7 @@
       overlayActionsEl.style.display = 'flex';
       startBtnEl.style.display = 'none';
       closeRankBtnEl.style.display = 'none';
-      overlayEl.classList.remove('is-hidden');
-      overlayEl.scrollTop = 0;
+      setOverlayVisible(true);
       updateHeader();
     }
 
@@ -1525,8 +1591,7 @@
       overlayActionsEl.style.display = 'none';
       startBtnEl.style.display = 'none';
       closeRankBtnEl.style.display = 'inline-block';
-      overlayEl.classList.remove('is-hidden');
-      overlayEl.scrollTop = 0;
+      setOverlayVisible(true);
       fetchOnlineLeaderboard();
     }
 
@@ -1556,8 +1621,7 @@
         overlayActionsEl.style.display = 'flex';
         startBtnEl.style.display = 'none';
         closeRankBtnEl.style.display = 'none';
-        overlayEl.classList.remove('is-hidden');
-        overlayEl.scrollTop = 0;
+        setOverlayVisible(true);
         updateHeader();
         submitScoreOnline(playerName, score, errors, gameAspect);
       } else {
@@ -1566,16 +1630,16 @@
         buildBoard(ROUNDS[roundIndex]);
         updateHeader();
         setOverlayBear(null);
+        var shownHoles = getHoleCountForDevice(ROUNDS[roundIndex]);
         overlayTitleEl.textContent = 'Round ' + (roundIndex + 1) + ' di ' + ROUNDS.length;
-        overlaySubEl.innerHTML = ROUNDS[roundIndex].holes + ' buche nel ghiaccio &middot; Categoria: ' + aspectLabelHtml(gameAspect) + '.';
+        overlaySubEl.innerHTML = shownHoles + ' buche nel ghiaccio &middot; Categoria: ' + aspectLabelHtml(gameAspect) + '.';
         nameWrapEl.style.display = 'none';
         rankBoxEl.style.display = 'none';
         overlayActionsEl.style.display = 'none';
         startBtnEl.textContent = 'Avanti →';
         startBtnEl.style.display = 'inline-block';
         closeRankBtnEl.style.display = 'none';
-        overlayEl.classList.remove('is-hidden');
-        overlayEl.scrollTop = 0;
+        setOverlayVisible(true);
       }
     }
 
@@ -1589,7 +1653,7 @@
       pauseBtnEl.textContent = 'Pausa';
       timeLeft = ROUNDS[roundIndex].duration;
       updateHeader();
-      overlayEl.classList.add('is-hidden');
+      setOverlayVisible(false);
 
       spawnBear();
       tickInterval = setInterval(function() {
@@ -1606,6 +1670,7 @@
       var rawName = nameInputEl ? String(nameInputEl.value || '').trim() : '';
       playerName = rawName ? rawName : 'Anonimo';
       gameAspect = aspectCode;
+      aspectChosen = true;
       roundIndex = 0;
       score = 0;
       errors = 0;
@@ -1629,7 +1694,7 @@
           if (isRunning) {
             isPaused = false;
             pauseBtnEl.textContent = 'Pausa';
-            overlayEl.classList.add('is-hidden');
+            setOverlayVisible(false);
             spawnBear();
           } else {
             showAspectPicker();
