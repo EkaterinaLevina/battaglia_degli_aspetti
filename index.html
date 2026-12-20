@@ -767,7 +767,6 @@
         margin-bottom: 0.4rem;
         gap: 0.38rem;
       }
-      /* Статистика одной компактной строкой без рамок */
       #rus-trainer-tilda-widget .cr-stats {
         display: none;
       }
@@ -786,7 +785,6 @@
       #rus-trainer-tilda-widget .cr-stats-compact .cr-score-txt {
         color: var(--cr-indigo);
       }
-      /* Кнопки ровно в 1 ряд (Classifica скрыта на телефоне во время активной игры) */
       #rus-trainer-tilda-widget .cr-controls {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -912,7 +910,7 @@
         <span class="cr-teacher-label">&middot; LA TUA INSEGNANTE</span>
       </div>
       <p class="cr-welcome-text">
-        Ciao! Alleniamo gli aspetti del verbo russo (Imperfettivo / Perfettivo). Fai serie consecutive, leggi bene anche l&rsquo;orsetto d&rsquo;oro (+5 pt se è corretto!) e conquista il bonus del round perfetto!
+        Mettiamo alla prova l&rsquo;aspetto del verbo russo (imperfettivo e perfettivo). Trova le forme giuste, tieni d&rsquo;occhio l&rsquo;orsetto d&rsquo;oro (+5 punti!) e punta al bonus del round perfetto!
       </p>
     </div>
   </div>
@@ -1292,7 +1290,6 @@
       var pct = (timeLeft / ROUNDS[roundIndex].duration) * 100;
       timerFillEl.style.width = Math.max(0, Math.min(100, pct)) + '%';
 
-      /* Показываем плашку Trova только во время активного раунда (без дублирования между раундами) */
       if (aspectChosen && isRunning) {
         targetBannerEl.classList.remove('is-hidden');
         targetPillEl.innerHTML = aspectLabelHtml(gameAspect);
