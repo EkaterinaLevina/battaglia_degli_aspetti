@@ -1043,6 +1043,81 @@
       color: #ffffff;
     }
 
+
+    /* Чистая, спокойная группировка настроек на стартовом экране */
+    #rus-trainer-tilda-widget .cr-setup-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+      width: 100%;
+      max-width: 26rem;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 0.85rem 1rem 0.9rem;
+      box-shadow: 0 2px 10px rgba(38, 0, 140, 0.04);
+      margin: 0.15rem 0 0.25rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-setup-divider {
+      width: 100%;
+      height: 1px;
+      background: #f1f5f9;
+      margin: 0;
+    }
+
+    #rus-trainer-tilda-widget .cr-setup-box .cr-overlay-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--cr-muted);
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    #rus-trainer-tilda-widget .cr-setup-box .cr-name-wrap {
+      margin: 0;
+      max-width: 16rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-setup-box .cr-name-label {
+      font-size: 0.78rem;
+      color: var(--cr-muted);
+      font-weight: 700;
+    }
+
+    #rus-trainer-tilda-widget .cr-setup-box .cr-name-input {
+      border: 1.5px solid #cbd5e1;
+      padding: 0.34rem 0.65rem;
+      font-size: 0.88rem;
+      background: #f8fafc;
+    }
+
+    #rus-trainer-tilda-widget .cr-setup-box .cr-name-input:focus {
+      border-color: var(--cr-indigo);
+      background: #ffffff;
+    }
+
+    #rus-trainer-tilda-widget .cr-setup-box .cr-overlay-actions {
+      margin: 0;
+      gap: 0.45rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-setup-box .cr-diff-wrap {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--cr-muted);
+    }
+
+    #rus-trainer-tilda-widget .cr-btn-start-big {
+      padding: 0.52rem 2.4rem;
+      font-size: 0.96rem;
+      letter-spacing: 0.06em;
+      margin-top: 0.2rem;
+      box-shadow: 0 4px 14px rgba(38, 0, 140, 0.25);
+    }
+
     @media (max-width: 760px) {
       #rus-trainer-tilda-widget {
         padding: 0.32rem 2.8% 0.9rem 2.8%;
@@ -1209,12 +1284,14 @@
       <div class="cr-overlay" data-role="overlay">
         <img class="cr-overlay-bear" data-role="overlay-bear" alt="" style="display:none;" />
 
-        <div class="cr-name-wrap" data-role="name-wrap">
-          <label class="cr-name-label" for="cr-player-name">Inserisci il tuo nome</label>
-          <input type="text" id="cr-player-name" class="cr-name-input" data-role="player-name" placeholder="Es. Marco" maxlength="24" />
-        </div>
-
-        <h3 class="cr-overlay-title" data-role="overlay-title">Scegli l&rsquo;aspetto del verbo per la partita</h3>
+        <h3 class="cr-overlay-title" data-role="overlay-title" style="display:none;"></h3>
+        <div class="cr-setup-box" data-role="setup-box">
+          <div class="cr-name-wrap" data-role="name-wrap">
+            <label class="cr-name-label" for="cr-player-name">Il tuo nome</label>
+            <input type="text" id="cr-player-name" class="cr-name-input" data-role="player-name" placeholder="Es. Marco" maxlength="24" />
+          </div>
+          <div class="cr-setup-divider" aria-hidden="true"></div>
+          <p class="cr-overlay-title" data-role="setup-aspect-label">Scegli l&rsquo;aspetto</p>
         <div class="cr-final-stars" data-role="final-stars" style="display:none;" aria-label="Stelle"></div>
         <div class="cr-final-rank-title" data-role="final-rank-title" style="display:none;"></div>
         <div class="cr-medals-row" data-role="medals-row" style="display:none;"></div>
@@ -1234,6 +1311,7 @@
             <button type="button" class="cr-diff-btn is-selected" data-action="pick-diff" data-diff="2">2</button>
             <button type="button" class="cr-diff-btn" data-action="pick-diff" data-diff="3">3</button>
           </div>
+        </div>
         </div>
 
         <button type="button" class="cr-btn cr-btn-primary cr-btn-start-big" data-action="start-game">START</button>
@@ -1471,6 +1549,7 @@
     var finalStatsEl = root.querySelector('[data-role="final-stats"]');
     var overlaySubEl = root.querySelector('[data-role="overlay-sub"]');
     var overlayActionsEl = root.querySelector('[data-role="overlay-actions"]');
+    var setupBoxEl = root.querySelector('[data-role="setup-box"]');
     var nameWrapEl = root.querySelector('[data-role="name-wrap"]');
     var nameInputEl = root.querySelector('[data-role="player-name"]');
     var finalStarsEl = root.querySelector('[data-role="final-stars"]');
@@ -2321,8 +2400,8 @@
       isReviewMode = false;
       perfectBadgeEl.style.display = 'none';
       finalStatsEl.style.display = 'none';
-      overlayTitleEl.textContent = 'Scegli l’aspetto del verbo per la partita';
-      overlayTitleEl.style.display = 'block';
+      overlayTitleEl.style.display = 'none';
+      if (setupBoxEl) setupBoxEl.style.display = 'flex';
       overlaySubEl.style.display = 'none';
       nameWrapEl.style.display = 'flex';
       overlayActionsEl.style.display = 'flex';
@@ -2354,6 +2433,7 @@
       overlayTitleEl.style.display = 'block';
       overlaySubEl.textContent = 'I migliori 10 risultati di tutti gli studenti.';
       overlaySubEl.style.display = 'block';
+      if (setupBoxEl) setupBoxEl.style.display = 'none';
       nameWrapEl.style.display = 'none';
       overlayActionsEl.style.display = 'none';
       if (diffWrapEl) diffWrapEl.style.display = 'none';
