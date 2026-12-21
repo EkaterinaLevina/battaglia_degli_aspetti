@@ -801,6 +801,19 @@
       color: var(--cr-crimson);
     }
 
+
+    #rus-trainer-tilda-widget .cr-rank-diff {
+      flex: 0 0 auto;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.08rem 0.34rem;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--cr-muted);
+      border: 1px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
     #rus-trainer-tilda-widget .cr-rank-score {
       flex: 0 0 auto;
       font-weight: 700;
@@ -1863,6 +1876,13 @@
         aspBadge.className = 'cr-rank-aspect cr-ru' + (item.aspect === 'SV' ? ' is-sv' : '');
         aspBadge.textContent = item.aspect === 'NSV' ? 'НСВ' : 'СВ';
 
+        var diffBadge = null;
+        if (item.difficulty) {
+          diffBadge = document.createElement('span');
+          diffBadge.className = 'cr-rank-diff';
+          diffBadge.textContent = 'L' + item.difficulty;
+        }
+
         var scoreSpan = document.createElement('span');
         scoreSpan.className = 'cr-rank-score';
         scoreSpan.textContent = item.score + ' pt';
@@ -1870,13 +1890,14 @@
         li.appendChild(posSpan);
         li.appendChild(nameSpan);
         li.appendChild(aspBadge);
+        if (diffBadge) li.appendChild(diffBadge);
         li.appendChild(scoreSpan);
         rankListEl.appendChild(li);
       });
       rankBoxEl.style.display = 'block';
     }
 
-    function submitScoreOnline(name, scoreVal, errorsVal, aspectCode) {
+    function submitScoreOnline(name, scoreVal, errorsVal, aspectCode, diffVal) {
       rankListEl.innerHTML = '';
       rankStatusEl.textContent = 'Salvataggio del punteggio nella classifica online...';
       rankStatusEl.style.display = 'block';
@@ -1889,7 +1910,8 @@
           name: name,
           score: scoreVal,
           errors: errorsVal,
-          aspect: aspectCode
+          aspect: aspectCode,
+          difficulty: diffVal
         })
       })
       .then(function(r) { return r.json(); })
@@ -1900,7 +1922,8 @@
             name: name,
             score: scoreVal,
             errors: errorsVal,
-            aspect: aspectCode
+            aspect: aspectCode,
+            difficulty: diffVal
           });
         } else {
           rankStatusEl.textContent = 'Non è stato possibile aggiornare la classifica.';
@@ -2527,7 +2550,7 @@
         renderAnswersReview();
         setOverlayVisible(true);
         if (!isReviewMode) {
-          submitScoreOnline(playerName, score, errors, gameAspect);
+          submitScoreOnline(playerName, score, errors, gameAspect, difficulty);
         }
       } else {
         roundIndex += 1;
