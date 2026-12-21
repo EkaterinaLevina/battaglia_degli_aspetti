@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Caccia all'Aspetto: gioco interattivo per allenare l'aspetto del verbo russo (imperfettivo НСВ e perfettivo СВ). Casa Russa a Roma, livello A1+." />
   <title>Caccia all'Aspetto — Casa Russa a Roma · Livello A1+</title>
 </head>
 <body style="margin:0; padding:0; background:#f8f7fc;">
@@ -213,13 +214,16 @@
       border-color: #7f151c;
     }
 
+    /* 5. Единый шрифт внутри кнопок выбора аспекта, чтобы кириллица и латиница были на одной линии */
     #rus-trainer-tilda-widget .cr-aspect-btn {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.35rem;
-      padding: 0.34rem 0.85rem;
+      padding: 0.36rem 0.88rem;
+      font-family: var(--cr-font-ru);
+      font-size: 0.76rem;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
     }
 
@@ -238,7 +242,7 @@
       background: var(--cr-indigo);
       color: #ffffff;
       border-color: var(--cr-indigo);
-      box-shadow: 0 4px 12px rgba(38, 0, 140, 0.28);
+      box-shadow: 0 3px 10px rgba(38, 0, 140, 0.22);
       transform: translateY(-1px);
     }
 
@@ -257,14 +261,14 @@
       background: var(--cr-crimson);
       color: #ffffff;
       border-color: var(--cr-crimson);
-      box-shadow: 0 4px 12px rgba(158, 27, 36, 0.28);
+      box-shadow: 0 3px 10px rgba(158, 27, 36, 0.22);
       transform: translateY(-1px);
     }
 
     #rus-trainer-tilda-widget .cr-aspect-btn .cr-aspect-check {
       display: none;
       font-weight: 800;
-      font-size: 0.85em;
+      font-size: 0.9em;
     }
 
     #rus-trainer-tilda-widget .cr-aspect-btn.is-selected .cr-aspect-check {
@@ -678,6 +682,13 @@
       color: var(--cr-indigo);
     }
 
+    #rus-trainer-tilda-widget .cr-name-hint {
+      font-size: 0.68rem;
+      color: var(--cr-muted);
+      margin-top: 0.1rem;
+      line-height: 1.2;
+    }
+
     #rus-trainer-tilda-widget .cr-name-input {
       width: 100%;
       padding: 0.36rem 0.65rem;
@@ -857,8 +868,6 @@
       color: var(--cr-crimson);
     }
 
-
-    /* 1. Золотое свечение полосы времени при серии 3+ */
     #rus-trainer-tilda-widget .cr-timer-fill.is-combo {
       background: linear-gradient(90deg, var(--cr-gold), #ffe066, var(--cr-gold));
       box-shadow: 0 0 10px rgba(197, 155, 39, 0.85);
@@ -870,7 +879,6 @@
       to   { filter: brightness(1.18); box-shadow: 0 0 14px rgba(197, 155, 39, 1); }
     }
 
-    /* 2. Звёзды, титул и медали на финальном экране */
     #rus-trainer-tilda-widget .cr-final-stars {
       font-size: 1.55rem;
       letter-spacing: 0.18rem;
@@ -936,8 +944,6 @@
       background: #f9efc9;
     }
 
-
-    /* Панель выбора соцсетей при клике на Condividi */
     #rus-trainer-tilda-widget .cr-share-panel {
       display: none;
       flex-wrap: wrap;
@@ -1000,49 +1006,67 @@
       border-color: var(--cr-green);
     }
 
-
-    /* Компактный переключатель сложности: Difficoltà: 1 / 2 / 3 */
+    /* 1. Более лёгкий стиль переключателя сложности, чтобы не спорить с кнопкой START */
     #rus-trainer-tilda-widget .cr-diff-wrap {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
+      gap: 0.25rem;
       margin: 0.25rem 0 0.1rem;
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--cr-indigo);
+      color: var(--cr-muted);
+    }
+
+    #rus-trainer-tilda-widget .cr-diff-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
     }
 
     #rus-trainer-tilda-widget .cr-diff-pills {
       display: inline-flex;
-      background: var(--cr-indigo-soft);
-      border: 1.5px solid var(--cr-indigo);
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
       border-radius: 999px;
-      padding: 0.12rem;
-      gap: 0.15rem;
+      padding: 0.14rem;
+      gap: 0.18rem;
     }
 
     #rus-trainer-tilda-widget .cr-diff-btn {
       appearance: none;
-      border: none;
+      border: 1.5px solid transparent;
       background: transparent;
-      color: var(--cr-indigo);
+      color: var(--cr-muted);
       font-size: 0.78rem;
       font-weight: 700;
-      min-width: 1.8rem;
+      min-width: 1.9rem;
       height: 1.55rem;
       border-radius: 999px;
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
       line-height: 1;
       padding: 0 0.45rem;
     }
 
-    #rus-trainer-tilda-widget .cr-diff-btn.is-selected {
-      background: var(--cr-indigo);
-      color: #ffffff;
+    #rus-trainer-tilda-widget .cr-diff-btn:hover {
+      color: var(--cr-indigo);
     }
 
+    #rus-trainer-tilda-widget .cr-diff-btn.is-selected {
+      background: #ffffff;
+      color: var(--cr-indigo);
+      border-color: var(--cr-indigo);
+      box-shadow: 0 1px 4px rgba(38, 0, 140, 0.12);
+    }
+
+    #rus-trainer-tilda-widget .cr-diff-hint {
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--cr-muted);
+      min-height: 1em;
+    }
 
     /* Чистая, спокойная группировка настроек на стартовом экране */
     #rus-trainer-tilda-widget .cr-setup-box {
@@ -1282,13 +1306,14 @@
       <div class="cr-holes-grid" data-role="grid" data-cols="2"></div>
 
       <div class="cr-overlay" data-role="overlay">
-        <img class="cr-overlay-bear" data-role="overlay-bear" alt="" style="display:none;" />
+        <img class="cr-overlay-bear" data-role="overlay-bear" alt="Orsetto di Casa Russa a Roma — Caccia all'Aspetto" style="display:none;" />
 
         <h3 class="cr-overlay-title" data-role="overlay-title" style="display:none;"></h3>
         <div class="cr-setup-box" data-role="setup-box">
           <div class="cr-name-wrap" data-role="name-wrap">
             <label class="cr-name-label" for="cr-player-name">Il tuo nome</label>
             <input type="text" id="cr-player-name" class="cr-name-input" data-role="player-name" placeholder="Es. Marco" maxlength="24" />
+            <span class="cr-name-hint">Facoltativo &middot; serve per la classifica online</span>
           </div>
           <div class="cr-setup-divider" aria-hidden="true"></div>
           <p class="cr-overlay-title" data-role="setup-aspect-label">Scegli l&rsquo;aspetto</p>
@@ -1300,17 +1325,20 @@
         <p class="cr-overlay-sub" data-role="overlay-sub" style="display:none;"></p>
 
         <div class="cr-overlay-actions" data-role="overlay-actions">
-          <button type="button" class="cr-btn cr-aspect-btn is-selected" data-action="pick-aspect" data-aspect="NSV"><span class="cr-aspect-check" aria-hidden="true">✓</span>Solo <span class="cr-ru">НСВ</span> (Imperfettivo)</button>
-          <button type="button" class="cr-btn cr-aspect-btn" data-action="pick-aspect" data-aspect="SV"><span class="cr-aspect-check" aria-hidden="true">✓</span>Solo <span class="cr-ru">СВ</span> (Perfettivo)</button>
+          <button type="button" class="cr-btn cr-aspect-btn is-selected" data-action="pick-aspect" data-aspect="NSV"><span class="cr-aspect-check" aria-hidden="true">✓</span>Solo НСВ (Imperfettivo)</button>
+          <button type="button" class="cr-btn cr-aspect-btn" data-action="pick-aspect" data-aspect="SV"><span class="cr-aspect-check" aria-hidden="true">✓</span>Solo СВ (Perfettivo)</button>
         </div>
 
         <div class="cr-diff-wrap" data-role="diff-wrap">
-          <span>Difficolt&agrave;:</span>
-          <div class="cr-diff-pills" role="group" aria-label="Difficolt&agrave;">
-            <button type="button" class="cr-diff-btn" data-action="pick-diff" data-diff="1">1</button>
-            <button type="button" class="cr-diff-btn is-selected" data-action="pick-diff" data-diff="2">2</button>
-            <button type="button" class="cr-diff-btn" data-action="pick-diff" data-diff="3">3</button>
+          <div class="cr-diff-row">
+            <span>Difficolt&agrave;:</span>
+            <div class="cr-diff-pills" role="group" aria-label="Difficolt&agrave;">
+              <button type="button" class="cr-diff-btn" data-action="pick-diff" data-diff="1">1</button>
+              <button type="button" class="cr-diff-btn is-selected" data-action="pick-diff" data-diff="2">2</button>
+              <button type="button" class="cr-diff-btn" data-action="pick-diff" data-diff="3">3</button>
+            </div>
           </div>
+          <span class="cr-diff-hint" data-role="diff-hint">Ritmo standard</span>
         </div>
         </div>
 
@@ -1574,6 +1602,7 @@
     var aspectBtns = root.querySelectorAll('[data-action="pick-aspect"]');
     var diffWrapEl = root.querySelector('[data-role="diff-wrap"]');
     var diffBtns = root.querySelectorAll('[data-action="pick-diff"]');
+    var diffHintEl = root.querySelector('[data-role="diff-hint"]');
 
     var saved = loadSavedName();
     var playerName = saved || 'Anonimo';
@@ -1604,6 +1633,12 @@
     var isReviewMode = false;
     var reviewVerbsPool = [];
     var shareResetTimer = null;
+
+    var DIFF_HINTS = {
+      1: 'Ritmo calmo · round più brevi',
+      2: 'Ritmo standard',
+      3: 'Ritmo veloce · punti ×1.5'
+    };
 
     function updateRoundBadge() {
       if (!roundBadgeEl) return;
@@ -1671,6 +1706,9 @@
           b.classList.remove('is-selected');
         }
       });
+      if (diffHintEl) {
+        diffHintEl.textContent = DIFF_HINTS[difficulty] || DIFF_HINTS[2];
+      }
     }
 
     function playTone(type) {
@@ -1997,7 +2035,6 @@
         state.cooldownTimer = null;
       }, 420);
 
-      /* 2. Если все слова пропали во время раунда — сразу запускаем следующее без долгого ожидания */
       if (isRunning && !isPaused && !ROUNDS[roundIndex].isIntro) {
         var activeLeft = 0;
         for (var i = 0; i < holeStates.length; i++) {
@@ -2061,7 +2098,6 @@
         roundErrors += 1;
         combo = 0;
         state.el.classList.add('is-hit', 'is-wrong');
-        /* 4. Короткий микро-фидбек: сразу показываем, какой аспект был у слова */
         var actualLabel = v.aspect === 'NSV' ? 'НСВ' : 'СВ';
         showFloatPop(state.el, '✕ ' + actualLabel, 'err');
         playTone('err');
@@ -2096,7 +2132,6 @@
       else if (forceMode === 'wrong') wantTarget = false;
       else wantTarget = (Math.random() < 0.56);
 
-      /* 1. Собираем уже активные слова и их пары, чтобы не было дублей на экране */
       var activeWords = {};
       var activePairs = {};
       for (var i = 0; i < holeStates.length; i++) {
@@ -2116,7 +2151,6 @@
         });
       }
 
-      /* Сначала ищем слово, которого нет ни на экране (включая пару), ни в списке недавних */
       var strictPool = basePool.filter(function(item) {
         return !activeWords[item.word] && !activePairs[item.pair.nsv] && recentWords.indexOf(item.word) === -1;
       });
@@ -2124,7 +2158,6 @@
         return strictPool[Math.floor(Math.random() * strictPool.length)];
       }
 
-      /* Фоллбэк 1: исключаем только активные слова и их пары */
       var noActivePairPool = basePool.filter(function(item) {
         return !activeWords[item.word] && !activePairs[item.pair.nsv];
       });
@@ -2132,7 +2165,6 @@
         return noActivePairPool[Math.floor(Math.random() * noActivePairPool.length)];
       }
 
-      /* Фоллбэк 2: исключаем только одинаковые инфинитивы на экране */
       var noDupPool = basePool.filter(function(item) {
         return !activeWords[item.word];
       });
@@ -2194,9 +2226,7 @@
 
       if (freeHoles.length > 0 && activeCount < cfg.maxActive) {
         var chosen = freeHoles[Math.floor(Math.random() * freeHoles.length)];
-        /* 5. Справедливый золотой мишка: всегда правильного аспекта, шанс 20% за раунд */
         var makeGold = (!goldSpawnedInRound && Math.random() < 0.20);
-        /* Pity timer: если на экране уже 1+ мишка и ни одного правильного — следующий гарантированно правильный */
         var forceMode = null;
         if (makeGold || (activeCount >= 1 && activeCorrectCount === 0)) {
           forceMode = 'target';
@@ -2307,7 +2337,7 @@
       isReviewMode = true;
       isPaused = false;
       isRunning = true;
-      roundIndex = 2; // 4 проруби на ПК и на телефоне
+      roundIndex = 2;
       score = 0;
       errors = 0;
       roundErrors = 0;
@@ -2487,7 +2517,7 @@
         }
         nameWrapEl.style.display = 'none';
         overlayActionsEl.style.display = 'none';
-      if (diffWrapEl) diffWrapEl.style.display = 'none';
+        if (diffWrapEl) diffWrapEl.style.display = 'none';
         startGameBtnEl.style.display = 'none';
         finalActionsEl.style.display = 'flex';
         reviewErrorsBtnEl.style.display = (errors > 0 && !isReviewMode) ? 'inline-block' : 'none';
@@ -2512,9 +2542,9 @@
         rankBoxEl.style.display = 'none';
         reviewBoxEl.style.display = 'none';
         overlayActionsEl.style.display = 'none';
-      if (diffWrapEl) diffWrapEl.style.display = 'none';
+        if (diffWrapEl) diffWrapEl.style.display = 'none';
         startGameBtnEl.style.display = 'none';
-          startBtnEl.textContent = 'Round ' + (roundIndex + 1) + ' →';
+        startBtnEl.textContent = 'Round ' + (roundIndex + 1) + ' →';
         startBtnEl.style.display = 'inline-block';
         closeRankBtnEl.style.display = 'none';
         setOverlayVisible(true);
